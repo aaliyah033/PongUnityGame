@@ -32,7 +32,7 @@ public class PongGate1 : MonoBehaviour
         //Clamp the paddle's position to keep it within the vertical limits
         Vector3 clampedPosition = transform.position;  //get the current position of the paddle
         clampedPosition.y = Mathf.Clamp(clampedPosition.y, verticalBottom, verticalTop);  //clamp the y position between the bottom and top limits
-        transform.position = clampedPosition;  //update the paddle's position to the clamped position
+        transform.position = clampedPosition;  //update position to thethe paddle's  clamped position
     }
 
     //onmove function to handle the Playerinput
