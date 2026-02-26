@@ -11,8 +11,8 @@ public class PongGate1 : MonoBehaviour
 
     [Header("Pong Movement Settings")]  //This header is just for organization in the inspector
     // the vertical (up & down) limit for the paddle movement not to go off the screen.
-    public float verticalTop = 3.5f;  //the upper limit of the paddle's movement
-    public float verticalBottom = -3.5f;  //the lower limit of the paddle's movement
+    public float verticalTop = 4f;  //the upper limit of the paddle's movement
+    public float verticalBottom = -4f;  //the lower limit of the paddle's movement
     
     private Vector2 movement;  //to store the movement vector 
     private Rigidbody2D rBody; 
