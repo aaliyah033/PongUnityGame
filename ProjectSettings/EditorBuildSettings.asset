@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/PongMainMenu.unity
+    guid: d22d188e06f68469ab37913b000a9407
+  - enabled: 1
     path: Assets/Scenes/PongGate1.unity
     guid: 99783b05ae1704011ab8eb9b8c765388
   m_configObjects:

@@ -10,11 +10,26 @@ public class BallGoals : MonoBehaviour
     //public bool givesPointToRight = true;  // true for the LEFT player gets the point
      public bool pointToLeft = false; // true for the RIGHT player gets the point
 
+    //For the Goal audio sound effect
+    [Header("Audio Settings")]
+    public AudioSource goalAudioSource; //goal sound effect
+
+    private void Awake()
+    {
+        goalAudioSource = GetComponent<AudioSource>(); //get the AudioSource from the goal 
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         // Check if the object entering the trigger is the ball
         if (other.CompareTag("Ball"))
         {
+            //check if the ball hits the goal and trigger the sound
+            if (goalAudioSource != null) // Check if the goal has an audio source
+            {
+                goalAudioSource.Play(); // Play the audio clip attached to the AudioSource
+            } 
+
             // Decide which player gets the point
             if (pointToLeft) // gives point to LEFT player
             {
@@ -31,7 +46,7 @@ public class BallGoals : MonoBehaviour
             // Get the Rigidbody2D from the ball
             Rigidbody2D rb = other.GetComponent<Rigidbody2D>();
 
-            // Safety check to make sure Rigidbody2D exists
+            // for to make sure Rigidbody2D exists
             if (rb != null)
             {
                 // Stop the ball first

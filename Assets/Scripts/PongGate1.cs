@@ -17,10 +17,16 @@ public class PongGate1 : MonoBehaviour
     private Vector2 movement;  //to store the movement vector 
     private Rigidbody2D rBody; 
 
+    //Adding the audio for the pong paddle using the audiosource
+    [Header("Audio Settings")]
+    public AudioSource paddleAudioSource; // Reference to the AudioSource component for the paddle 
+
+
     //Awake
     private void Awake()
     {
         rBody = GetComponent<Rigidbody2D>();  //get the Rigidbody2D component attached to this GameObject
+        paddleAudioSource = GetComponent<AudioSource>(); //get the AudioSource component attached to this GameObject
     }
 
     //fixedupdate for the left and right paddles
@@ -40,5 +46,18 @@ public class PongGate1 : MonoBehaviour
     {//read the player input value basically the vertical up and down movement and store it in the movement vector
         movement = value.ReadValue<Vector2>();
 
+    }
+
+    //This method for the on collision with the ball on the paddle hit sound effect
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        // Check if the ball hits the paddle
+        if (collision.gameObject.CompareTag("Ball")) 
+        {
+            if (paddleAudioSource != null) // Check if the paddle is ht with sound
+            {
+                paddleAudioSource.Play(); // Play the audio clip attached to the AudioSource
+            }
+        }
     }
 }
